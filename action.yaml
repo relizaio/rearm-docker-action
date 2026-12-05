@@ -145,6 +145,10 @@ inputs:
     required: false
     default: 'false'
     description: "Create component if it doesn't exist"
+  create_component_name:
+    required: false
+    default: ''
+    description: "Display name for the new component. Only used with create_component when rearm_component_id is not set to a name. If empty, ReARM derives the name from the VCS URI. If rearm_component_id is a name, leave this empty: that name is used, and a different value is refused. Requires an organization-wide read-write API key."
   create_component_version_schema:
     required: false
     default: 'semver'
@@ -178,13 +182,13 @@ runs:
         persist-credentials: false
     - id: setup-rearm
       name: setup-rearm
-      uses: relizaio/rearm-actions/setup-cli@f56caa74f90f3b54fd874ea70c47887a3f76ae81 # v1.9.1
+      uses: relizaio/rearm-actions/setup-cli@5ba80f9be9d1fd96a37488e780c7e9e3238feab8 # v1.10.0
     - name: Display rearm version
       shell: bash
       run: rearm version
     - id: init
       name: Initialize ReARM Flow
-      uses: relizaio/rearm-actions/initialize@f56caa74f90f3b54fd874ea70c47887a3f76ae81 # v1.9.1
+      uses: relizaio/rearm-actions/initialize@5ba80f9be9d1fd96a37488e780c7e9e3238feab8 # v1.10.0
       with: 
         rearm_api_id: ${{ inputs.rearm_api_id }}
         rearm_api_key: ${{ inputs.rearm_api_key }}
@@ -194,6 +198,7 @@ runs:
         repo_path: ${{inputs.path}}
         component: ${{inputs.rearm_component_id}}
         create_component: ${{inputs.create_component}}
+        create_component_name: ${{inputs.create_component_name}}
         create_component_version_schema: ${{inputs.create_component_version_schema}}
         create_component_branch_version_schema: ${{inputs.create_component_branch_version_schema}}
         perspective: ${{inputs.perspective}}
@@ -348,7 +353,7 @@ runs:
     - name: Generate and sign SBOMs
       if: steps.init.outputs.do_build == 'true' && env.DOCKER_SHA_256 != ''
       id: sbom
-      uses: relizaio/rearm-actions/sbom-sign-scan@f56caa74f90f3b54fd874ea70c47887a3f76ae81 # v1.9.1
+      uses: relizaio/rearm-actions/sbom-sign-scan@5ba80f9be9d1fd96a37488e780c7e9e3238feab8 # v1.10.0
       with:
         image_full_name: ${{inputs.image_namespace}}/${{inputs.image_name}}
         image_digest: ${{ env.DOCKER_SHA_256 }}
@@ -371,7 +376,7 @@ runs:
         include_test_scope: ${{inputs.include_test_scope}}
     - name: Submit metadata to ReARM and Finalize
       if: steps.init.outputs.do_build == 'true'
-      uses: relizaio/rearm-actions/finalize@f56caa74f90f3b54fd874ea70c47887a3f76ae81 # v1.9.1
+      uses: relizaio/rearm-actions/finalize@5ba80f9be9d1fd96a37488e780c7e9e3238feab8 # v1.10.0
       with:
         rearm_api_id: ${{ inputs.rearm_api_id }}
         rearm_api_key: ${{ inputs.rearm_api_key }}
@@ -396,7 +401,7 @@ runs:
         component: ${{inputs.rearm_component_id}}
     - name: Submit metadata to ReARM Mirror and Finalize
       if: ${{inputs.push_to_rearm_mirror == 'true' && steps.init.outputs.do_build == 'true'}}
-      uses: relizaio/rearm-actions/finalize@f56caa74f90f3b54fd874ea70c47887a3f76ae81 # v1.9.1
+      uses: relizaio/rearm-actions/finalize@5ba80f9be9d1fd96a37488e780c7e9e3238feab8 # v1.10.0
       with:
         rearm_api_id: ${{ inputs.rearm_mirror_api_id }}
         rearm_api_key: ${{ inputs.rearm_mirror_api_key }}
