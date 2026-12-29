@@ -51,6 +51,10 @@ The action supports the following inputs:
 - `securesbom_pub_key_id`: Public key ID to sign with SecureSBOM by ShiftLeftCyber, optional, default: empty.
 - `securesbom_host`: SecureSBOM (by ShiftLeftCyber) host, optional, default: empty.
 - `securesbom_api_key`: SecureSBOM (by ShiftLeftCyber) API key, optional, default: empty.
+- `sync_custom_properties`: Send this repository's GitHub custom property values to ReARM after the release initialization, optional, default: `false`; see [Repository custom properties](https://github.com/relizaio/rearm-actions/tree/main/initialize#repository-custom-properties) in the initialize README.
+- `custom_properties_include`: Globs of the custom property names to send, one per line or comma-separated, optional, default: every property; see [Repository custom properties](https://github.com/relizaio/rearm-actions/tree/main/initialize#repository-custom-properties) in the initialize README.
+- `sync_custom_properties_refs`: Further refs (globs on the full ref name, for example `refs/tags/v*`) on which the sync runs too, optional, default: empty; see [Repository custom properties](https://github.com/relizaio/rearm-actions/tree/main/initialize#repository-custom-properties) in the initialize README.
+- `sync_custom_properties_fatal`: Fail the job when the sync fails, optional, default: `false` (a failure is a warning); see [Repository custom properties](https://github.com/relizaio/rearm-actions/tree/main/initialize#repository-custom-properties) in the initialize README.
 
 ### Federated (keyless) authentication
 
