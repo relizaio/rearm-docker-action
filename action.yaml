@@ -94,6 +94,14 @@ inputs:
     required: false
     default: 'none'
     description: "Language to analyze with CodeQL"
+  cbom:
+    required: false
+    default: 'false'
+    description: "Also scan the source for cryptography and attach the result as a separate CRYPTOGRAPHY BOM entry; see sbom-sign-scan"
+  cbom_type:
+    required: false
+    default: ''
+    description: "Language of the crypto scan: java, js or go; required when cbom is true"
   successful_build_lifecycle:
     required: false
     default: 'ASSEMBLED'
@@ -374,6 +382,8 @@ runs:
         securesbom_api_key: ${{inputs.securesbom_api_key}}
         version_placeholder: ${{inputs.version_placeholder}}
         include_test_scope: ${{inputs.include_test_scope}}
+        cbom: ${{inputs.cbom}}
+        cbom_type: ${{inputs.cbom_type}}
     - name: Submit metadata to ReARM and Finalize
       if: steps.init.outputs.do_build == 'true'
       uses: relizaio/rearm-actions/finalize@1b570d7944f30ae8bd5c4e6b13deec66bbe86922 # v1.10.1

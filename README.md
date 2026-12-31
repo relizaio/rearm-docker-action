@@ -43,6 +43,8 @@ The action supports the following inputs:
 - `ci_metadata`: Metadata for CI run, (Optional - default is GitHub).
 - `enable_sbom`: Generates SBOM and stores it along with the artifact, optional, default: `false`.
 - `source_code_sbom_type`: Generates SBOM based on source code analysis, possible values: `npm`, `other`, `none`, optional, default: `none`.
+- `cbom`: Also scan the source for cryptography and attach the result as a separate CRYPTOGRAPHY BOM entry, optional, default: `false`. See the [sbom-sign-scan README](https://github.com/relizaio/rearm-actions/blob/main/sbom-sign-scan/README.md#crypto-scan-cbom).
+- `cbom_type`: Language of the crypto scan: `java`, `js` or `go`, required when `cbom` is `true`, optional, default: empty. See the [sbom-sign-scan README](https://github.com/relizaio/rearm-actions/blob/main/sbom-sign-scan/README.md#crypto-scan-cbom).
 - `enable_public_cosign_sigstore`: Sign deliverables and SBOMs using public sigstore via cosign, optional, default: `false`.
 - `enable_codeql`: Enable CodeQL analysis, optional, default: `false`.
 - `codeql_language`: Language to analyze with CodeQL, optional, default: `none`.
